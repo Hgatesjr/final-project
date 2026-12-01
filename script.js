@@ -18,20 +18,40 @@ searchForm.addEventListener("submit", (e) => {
 
 //Fetch movies from API
 async function fetchMovies(searchTerm) {
-  showSkeletons();
- 
-  const response = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
+  // showSkeletons();
+
+  const response = await fetch(
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
+  );
   const data = await response.json();
-  
+
   if (data.Response === "True") {
     currentMovies = data.Search;
     resultsInfo.textContent = `Showing: ${searchTerm}`;
     sortSelect.value = "default";
     displayMovies(currentMovies);
-  }
-   else {
+  } else {
     resultsInfo.textContent = `Showing: ${searchTerm}`;
     moviesGrid.innerHTML = `<p>No movies found.</p>`;
     currentMovies = [];
   }
+}
+
+//display movies in the grid
+function displayMovies(movies) {
+  const moviesResults = movies
+    .map((movie) => {
+      const poster = movie.Poster !== "N/A" ? movie.Poster : '';
+
+      return `
+      <div class="movie-card">
+          ${poster ? `<img class="movie-card__img" src="${poster}" alt="${movie.Title}">` : ''}
+          <h2 class="movie-card__title">${movie.Title}</h2>
+          <p class="movie-card__year">${movie.year}</p>
+        </div>
+  `;
+    })
+    .join("");
+
+  moviesGrid.innerHTML = moviesResults;
 }
