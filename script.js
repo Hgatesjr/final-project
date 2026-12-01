@@ -6,3 +6,13 @@ const resultsInfo = document.querySelector('#resultsInfo');
 const sortSelect = document.querySelector('#sortSelect');
 
 let currentMovies = [];
+
+//Event listener 
+searchForm.addEventListener('submit',  (e) => {
+    e.preventDefault();
+    const searchTerm = searchInput.value.trim();
+    if (searchTerm) {
+        fetchMovies(searchTerm);
+
+    }
+});
