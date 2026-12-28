@@ -66,17 +66,18 @@ sortSelect.addEventListener('change', (e) => {
 
 function sortMovies (sortType) {
   let sortedMovies = [...currentMovies];
+  
   if (sortType === 'A-Z') {
-    sortedMovies.sort ((a,b) => a.Title.localeCompare(b.Title));
+    sortedMovies.sort ((a, b) => a.Title.localeCompare(b.Title));
   }
   else if (sortType === 'Z-A') {
-    sortedMovies.sort ((a,b) => b.Title.localeCompare(a.Title));
+    sortedMovies.sort ((a, b) => b.Title.localeCompare(a.Title));
   }
   else if (sortType === 'Newest') {
-    sortedMovies.sort ((a,b) => number(b.Year) - number(a.Year));
+    sortedMovies.sort ((a, b) => number(b.Year) - number(a.Year));
   }
   else if (sortType === 'Oldest') {
-    sortedMovies.sort ((a,b) => number(a.Year) - number(b.Year));
+    sortedMovies.sort ((a, b) => number(a.Year) - number(b.Year));
   }
 
   displayMovies(sortedMovies);
