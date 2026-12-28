@@ -56,3 +56,19 @@ function displayMovies(movies) {
 
   moviesGrid.innerHTML = moviesResults;
 }
+
+
+// Sort movies
+
+sortSelect.addEventListener('change', (e) => {
+  sortMovies (e.target.value);
+});
+
+function sortMovies (sortType) {
+  let sortedMovies = [...currentMovies];
+  if (sortType === 'a-z') {
+    sortedMovies.sort ((a,b) => a.Title.localeCompare(b.Title));
+  }
+  
+  displayMovies(sortedMovies);
+}
