@@ -8,7 +8,7 @@ const sortSelect = document.querySelector("#sortSelect");
 let currentMovies = [];
 
 //Event listener submit
-searchForm.addEventListener('submit', (e) => {
+searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const searchTerm = searchInput.value.trim();
   if (searchTerm) {
@@ -42,11 +42,11 @@ async function fetchMovies(searchTerm) {
 function displayMovies(movies) {
   const moviesResults = movies
     .map((movie) => {
-      const poster = movie.Poster !== "N/A" ? movie.Poster : '';
+      const poster = movie.Poster !== "N/A" ? movie.Poster : "";
 
       return `
       <div class="movie-card">
-          ${poster ? `<img class="movie-card__img" src="${poster}" alt="${movie.Title}">` : ''}
+          ${poster ? `<img class="movie-card__img" src="${poster}" alt="${movie.Title}">` : ""}
           <h2 class="movie-card__title">${movie.Title}</h2>
           <p class="movie-card__year">${movie.Year}</p>
         </div>
@@ -57,27 +57,23 @@ function displayMovies(movies) {
   moviesGrid.innerHTML = moviesResults;
 }
 
-
 // Sort movies
 
-sortSelect.addEventListener('change', (e) => {
-  sortMovies (e.target.value);
+sortSelect.addEventListener("change", (e) => {
+  sortMovies(e.target.value);
 });
 
-function sortMovies (sortType) {
+function sortMovies(sortType) {
   let sortedMovies = [...currentMovies];
-  
-  if (sortType === 'A-Z') {
-    sortedMovies.sort ((a, b) => a.Title.localeCompare(b.Title));
-  }
-  else if (sortType === 'Z-A') {
-    sortedMovies.sort ((a, b) => b.Title.localeCompare(a.Title));
-  }
-  else if (sortType === 'Newest') {
-    sortedMovies.sort ((a, b) => number(b.Year) - number(a.Year));
-  }
-  else if (sortType === 'Oldest') {
-    sortedMovies.sort ((a, b) => number(a.Year) - number(b.Year));
+
+  if (sortType === "a-z") {
+    sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
+  } else if (sortType === "z-a") {
+    sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+  } else if (sortType === "newest") {
+    sortedMovies.sort((a, b) => number(b.Year) - number(a.Year));
+  } else if (sortType === "oldest") {
+    sortedMovies.sort((a, b) => number(a.Year) - number(b.Year));
   }
 
   displayMovies(sortedMovies);
