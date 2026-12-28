@@ -69,6 +69,9 @@ function sortMovies (sortType) {
   if (sortType === 'a-z') {
     sortedMovies.sort ((a,b) => a.Title.localeCompare(b.Title));
   }
-  
+  else if (sortType === 'z-a') {
+    sortedMovies.sort ((a,b) => b.Title.localeCompare(a.Title));
+  }
+
   displayMovies(sortedMovies);
 }
