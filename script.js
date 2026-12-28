@@ -22,7 +22,7 @@ async function fetchMovies(searchTerm) {
   // showSkeletons();
 
   const response = await fetch(
-    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm || "avengers"}`,
   );
   const data = await response.json();
 
@@ -37,6 +37,8 @@ async function fetchMovies(searchTerm) {
     currentMovies = [];
   }
 }
+
+fetchMovies ()
 
 //display movies in the grid
 function displayMovies(movies) {
